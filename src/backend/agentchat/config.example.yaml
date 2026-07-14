@@ -1,0 +1,112 @@
+# 服务配置（复制本文件为 config.yaml 后再填写密钥）
+server:
+  host: "127.0.0.1"
+  port: 7860
+  project_name: "OmniChat"
+  version: "2.4.0"
+
+# MySQL：请替换 YOUR_DB_PASSWORD
+mysql:
+  endpoint: "mysql+pymysql://root:YOUR_DB_PASSWORD@localhost:3306/agentchat"
+  async_endpoint: "mysql+aiomysql://root:YOUR_DB_PASSWORD@localhost:3306/agentchat"
+
+redis:
+  endpoint: "redis://localhost:6379"
+
+# 多模型：请替换 YOUR_DASHSCOPE_API_KEY
+multi_models:
+  conversation_model:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "qwen3.5-flash"
+  tool_call_model:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "qwen3.5-flash"
+  reasoning_model:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "qwen3.5-flash"
+  text2image:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis"
+    model_name: "wanx2.0-t2i-turbo"
+  qwen_vl:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "qwen-vl-plus"
+  embedding:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "text-embedding-v3"
+  rerank:
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "qwen3-rerank"
+
+tools:
+  weather:
+    api_key: "YOUR_AMAP_KEY"
+    endpoint: "https://restapi.amap.com/v3/weather/weatherInfo?parameters"
+  tavily:
+    api_key: "YOUR_TAVILY_KEY"
+  google:
+    api_key: "YOUR_SERPAPI_KEY"
+  delivery:
+    api_key: "YOUR_DELIVERY_KEY"
+    endpoint: "https://qyexpress.market.alicloudapi.com/composite/queryexpress"
+  bocha:
+    api_key: "YOUR_BOCHA_KEY"
+    endpoint: "https://api.bochaai.com/v1/web-search"
+
+rag:
+  enable_summary: False
+  enable_elasticsearch: False
+  retrival:
+    top_k: 5
+    min_score: 0.2
+  split:
+    chunk_size: 500
+    overlap_size: 100
+  elasticsearch:
+    hosts: "http://127.0.0.1:9200"
+  vector_db:
+    host: "127.0.0.1"
+    port: "19530"
+    mode: "chroma"
+
+storage:
+  mode: "minio"
+  oss:
+    access_key_id: "YOUR_OSS_AK"
+    access_key_secret: "YOUR_OSS_SK"
+    endpoint: "oss-cn-beijing.aliyuncs.com"
+    bucket_name: "agentchat"
+    base_url: "https://your-bucket.oss-cn-beijing.aliyuncs.com"
+  minio:
+    access_key_id: "minioadmin"
+    access_key_secret: "minioadmin"
+    endpoint: "127.0.0.1:9010"
+    bucket_name: "agentchat"
+    base_url: "http://127.0.0.1:9010/agentchat"
+
+default_config:
+  mcp_logo_url: ""
+  tool_logo_url: ""
+  agent_logo_url: ""
+  mars_daily_url: "https://news.aibase.com/zh/news"
+  memory_collection_name: "memory"
+
+wechat_config:
+  token: "YOUR_WECHAT_TOKEN"
+  app_id: "YOUR_WECHAT_APP_ID"
+  secret: "YOUR_WECHAT_SECRET"
+
+langfuse:
+  trace_name: "agentchat"
+  host: "https://cloud.langfuse.com"
+  public_key: "YOUR_LANGFUSE_PUBLIC_KEY"
+  secret_key: "YOUR_LANGFUSE_SECRET_KEY"
+  user_id: "local"
+
+whitelist_paths: ["/api/v1/login"]

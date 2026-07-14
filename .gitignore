@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 环境与密钥（切勿提交）
+.env
+.env.*
+!.env.example
+src/backend/agentchat/config.yaml
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+
+# 前端依赖与构建
+node_modules/
+src/frontend/dist/
+src/frontend/node_modules/
+
+# 本地数据与日志
+chroma_db/
+memory_db/
+# 仅忽略本地向量数据目录，不忽略 services/rag/vector_db 源码
+/src/backend/vector_db/
+*.sqlite3
+*.log
+backend_start.log
+backend_start.log.err
+chat.html
+
+# 系统/缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+htmlcov/
